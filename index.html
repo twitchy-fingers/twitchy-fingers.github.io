@@ -171,6 +171,9 @@ section.block { padding: 4rem 0; border-top: 1px solid var(--line); }
 .project { padding: 1.4rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .project h3 { margin: 0 0 0.4rem; font-size: 1.125rem; font-weight: 600; }
 .project p { margin: 0 0 0.75rem; color: var(--muted); max-width: 40rem; }
+.project .delivered { margin: 0 0 0.9rem; padding-left: 1.1rem; color: var(--muted); max-width: 40rem; font-size: 0.975rem; }
+.project .delivered li { margin-bottom: 0.25rem; }
+.project .delivered strong { color: var(--ink); font-weight: 600; }
 .stack { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0 0 0.75rem; padding: 0; }
 .stack li { font-size: 0.85rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
 .project a { font-weight: 600; font-size: 0.95rem; }
@@ -258,12 +261,10 @@ section.block { padding: 4rem 0; border-top: 1px solid var(--line); }
       <h2>Experience</h2>
       <ol class="timeline">
         <li>
-          <p class="job-title">IT/IAM Analyst</p>
+          <p class="job-title">IT Analyst</p>
           <p class="job-org">PCtronics Managed IT Services, Riverside, CA · Nov 2025 – Present</p>
           <ul>
             <li>Automated joiner, mover, and leaver workflows across Microsoft Entra ID and Active Directory, cutting manual provisioning effort by 90% while keeping access aligned to least privilege.</li>
-            <li>Administered Okta Universal Directory, group rules, and application assignments, managing user profiles and access across client environments.</li>
-            <li>Configured Okta authentication and sign-on policies with Okta Verify adaptive MFA, and investigated authentication anomalies using the Okta System Log.</li>
             <li>Rolled out Conditional Access and MFA across cloud and on-premises systems in line with NIST SP 800-53, bringing MFA coverage to 90% of accounts.</li>
             <li>Led recurring access reviews and entitlement audits for PCI DSS, using RBAC to eliminate segregation-of-duties conflicts and remediating 85% of flagged findings within the review cycle.</li>
           </ul>
@@ -307,14 +308,33 @@ section.block { padding: 4rem 0; border-top: 1px solid var(--line); }
       <div class="projects">
         <article class="project">
           <h3>DanotechInc Entra ID IAM Program</h3>
-          <p>A 19-phase, enterprise-style IAM program on Microsoft Entra ID for a fictional 200-person SaaS company, fixing 11 SOC 2 identity findings using a real 200-person HR dataset. Delivered so far: governance, FIDO2 break-glass accounts, tenant hardening, Conditional Access baselines, certificate-based Graph automation, and break-glass sign-in alerting.</p>
-          <ul class="stack"><li>Entra ID</li><li>Python</li><li>PowerShell</li><li>Microsoft Graph</li><li>Okta</li><li>SAML 2.0</li><li>OIDC</li><li>OAuth 2.0</li><li>SCIM</li><li>Conditional Access</li><li>FIDO2 passkeys</li><li>RBAC</li><li>KQL</li><li>Azure Log Analytics</li><li>Azure App Service</li><li>GitHub Actions</li></ul>
+          <p>A 19-phase, enterprise-style IAM program on Microsoft Entra ID for a fictional 200-person SaaS company, closing 11 SOC 2 identity findings. It runs on a synthetic HR dataset of 200 employees, contractors and interns across Nigeria, Ghana, the US, Mexico and the UK. Each phase is documented with the scenario, the architecture, a step-by-step walkthrough explaining why each step is taken, scripts and evidence. Delivered so far:</p>
+          <ul class="delivered">
+            <li><strong>Foundation:</strong> governance, FIDO2 break-glass accounts, tenant hardening, certificate-based Graph automation and sign-in alerting.</li>
+            <li><strong>Lifecycle:</strong> HR-driven API inbound provisioning with a data-quality gate, and joiner, mover and leaver Lifecycle Workflows.</li>
+            <li><strong>Access model:</strong> RBAC with separation-of-duties rules, dynamic groups and app roles for a custom app hosted on Azure App Service.</li>
+            <li><strong>Privileged access:</strong> separate admin accounts, PIM with tiered just-in-time roles and approvals, and an administrative unit.</li>
+            <li><strong>Zero Trust:</strong> Conditional Access with passkeys, authentication strengths, authentication context and risk-based policies, rolled out in rings.</li>
+            <li><strong>Federation:</strong> SAML, OIDC, OAuth and SCIM to Salesforce, GitHub, WordPress, Keycloak and Okta.</li>
+            <li><strong>Governance:</strong> access packages with multi-stage approval, expiry and SoD, Okta-federated partner guests, access reviews, non-human identity attestation and an audit evidence index.</li>
+            <li><strong>Operations:</strong> ID Protection risk triage, ITDR playbooks, runbooks and identity KPIs.</li>
+          </ul>
+          <ul class="stack"><li>Entra ID</li><li>Entra ID Governance</li><li>PIM</li><li>Lifecycle Workflows</li><li>Entitlement management</li><li>Access reviews</li><li>Conditional Access</li><li>ID Protection</li><li>FIDO2 passkeys</li><li>Microsoft Graph</li><li>PowerShell</li><li>Python</li><li>SAML 2.0</li><li>OIDC</li><li>OAuth 2.0</li><li>SCIM</li><li>Okta</li><li>Keycloak</li><li>RBAC</li><li>KQL</li><li>Azure Log Analytics</li><li>Azure App Service</li><li>GitHub Actions</li></ul>
           <a href="https://github.com/twitchy-fingers/danotechinc-entra-iam">View on GitHub</a>
         </article>
         <article class="project">
           <h3>Active Directory Lifecycle Management Lab</h3>
-          <p>Joiner, mover, and leaver automation with compliance-mapped access control.</p>
-          <ul class="stack"><li>Active Directory</li><li>PowerShell</li><li>Joiner/mover/leaver</li><li>Identity lifecycle automation</li><li>RBAC</li><li>Least privilege</li><li>Group management</li><li>Compliance mapping</li></ul>
+          <p>An on-premises Active Directory environment built and run like a company's, with joiner, mover and leaver automation and access control mapped to compliance requirements.</p>
+          <ul class="delivered">
+            <li><strong>Directory design:</strong> domain and OU structure by department and location, with delegated administration.</li>
+            <li><strong>User creation:</strong> PowerShell bulk provisioning from an HR-style CSV, with naming standards, required attributes and managers.</li>
+            <li><strong>Groups:</strong> role-based security groups and distribution groups, nested so that access follows job role.</li>
+            <li><strong>Group Policy:</strong> GPOs for password and account lockout policy, security baselines, drive mappings and user restrictions, linked by OU.</li>
+            <li><strong>Lifecycle:</strong> joiner, mover and leaver scripts that grant role access, move users between OUs and groups, and disable and clean up leavers.</li>
+            <li><strong>Federation:</strong> identity federation so directory users sign in to cloud applications with their AD credentials.</li>
+            <li><strong>Compliance:</strong> least-privilege RBAC with each control mapped to the requirement it meets.</li>
+          </ul>
+          <ul class="stack"><li>Active Directory</li><li>PowerShell</li><li>Group Policy</li><li>OU design</li><li>Federation</li><li>Joiner/mover/leaver</li><li>Identity lifecycle automation</li><li>RBAC</li><li>Least privilege</li><li>Group management</li><li>Compliance mapping</li></ul>
           <a href="https://github.com/twitchy-fingers/Active-Directory-Lifecycle-Management-Lab">View on GitHub</a>
         </article>
         <article class="project">
@@ -364,11 +384,16 @@ section.block { padding: 4rem 0; border-top: 1px solid var(--line); }
     <div class="wrap block-grid">
       <h2>Skills</h2>
       <dl class="skills">
-        <div><dt>Identity platforms</dt><dd>Okta, Microsoft Entra ID, Active Directory, Entra Connect, Delinea Secret Server</dd></div>
+        <div><dt>Identity platforms</dt><dd>Okta, Microsoft Entra ID, Active Directory, Entra Connect, Delinea Secret Server, Keycloak</dd></div>
         <div><dt>Protocols</dt><dd>SAML 2.0, OIDC, OAuth 2.0, SCIM, LDAP</dd></div>
-        <div><dt>Access models</dt><dd>RBAC, ABAC, privileged access management, just-in-time access, zero trust</dd></div>
-        <div><dt>Automation</dt><dd>PowerShell, Microsoft Graph, Python, KQL</dd></div>
-        <div><dt>Governance</dt><dd>Access reviews, entitlement audits, PCI DSS, NIST SP 800-53</dd></div>
+        <div><dt>Identity lifecycle</dt><dd>Joiner/mover/leaver automation, HR-driven provisioning, Entra Lifecycle Workflows, dynamic groups</dd></div>
+        <div><dt>Access models</dt><dd>RBAC, ABAC, separation of duties, least privilege, zero trust</dd></div>
+        <div><dt>Privileged access</dt><dd>Entra PIM, just-in-time and tiered admin access, Delinea PAM, break-glass accounts</dd></div>
+        <div><dt>Authentication</dt><dd>Conditional Access, phishing-resistant MFA (FIDO2 passkeys), Okta sign-on policies, adaptive MFA</dd></div>
+        <div><dt>Identity governance</dt><dd>Entitlement management, access reviews, entitlement audits, B2B partner federation, non-human identity governance</dd></div>
+        <div><dt>Threat detection and response</dt><dd>Entra ID Protection, Okta Identity Threat Protection, risk-based access, ITDR playbooks, Splunk</dd></div>
+        <div><dt>Automation</dt><dd>PowerShell, Microsoft Graph, Python, KQL, GitHub Actions</dd></div>
+        <div><dt>Compliance</dt><dd>SOC 2, PCI DSS, NIST SP 800-53, ISO 27001, audit evidence</dd></div>
       </dl>
     </div>
   </section>
@@ -380,6 +405,7 @@ section.block { padding: 4rem 0; border-top: 1px solid var(--line); }
         <ul class="plain-list">
           <li><span>Certified Information Systems Security Professional (CISSP)</span><span class="sub">ISC2</span></li>
           <li><span>Okta Certified Administrator</span><span class="sub">Okta</span></li>
+          <li><span>Okta Certified Professional</span><span class="sub">Okta</span></li>
           <li><span>Delinea Secret Server Associate</span><span class="sub">Delinea</span></li>
           <li><span>Security Operations Analyst (SC-200)</span><span class="sub">Microsoft</span></li>
           <li><span>Splunk Core Certified Power User</span><span class="sub">Splunk</span></li>
@@ -425,7 +451,7 @@ section.block { padding: 4rem 0; border-top: 1px solid var(--line); }
   var canvas = card && card.querySelector('.rain');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-  var glyphs = '\uFF71\uFF72\uFF73\uFF74\uFF75\uFF76\uFF77\uFF78\uFF79\uFF7A\uFF7B\uFF7C\uFF7D\uFF7E\uFF7F\uFF80\uFF81\uFF82\uFF83\uFF84\uFF85\uFF86\uFF87\uFF88\uFF89\uFF8A\uFF8B\uFF8C\uFF8D\uFF8E\uFF8F\uFF90\uFF91\uFF92\uFF93\uFF94\uFF95\uFF96\uFF97\uFF98\uFF99\uFF9A\uFF9B\uFF9C\uFF9D0123456789';
+  var glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
   var size = 14, cols = 0, drops = [], w = 0, h = 0;
   var accent = '#0E6E62', surface = '#FFFFFF';
   var raf = null, last = 0, onScreen = true;
